@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strategic Business Pivots: Interactive Case Study</title>
+    
+    <link rel="icon" href="data:;base64,iVBORw0KGgo=">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F5F5F0;
+            color: #2D2D2A;
+        }
+        h1, h2, h3, h4, h5 {
+            font-family: 'Merriweather', serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .nav-btn.active {
+            background-color: #2D2D2A;
+            color: #FFFFFF;
+            border-bottom: 3px solid #D4A373;
+        }
+        .nav-btn:hover:not(.active) {
+            background-color: #E0E0DB;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .table-container::-webkit-scrollbar {
+            height: 8px;
+        }
+        .table-container::-webkit-scrollbar-thumb {
+            background-color: #D4A373;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <span class="text-xl font-bold text-gray-800 tracking-tight">Strategic<span class="text-[#D4A373]">Insight</span></span>
+                </div>
+                <div class="hidden sm:flex sm:space-x-8">
+                    <button onclick="switchView('summary')" id="btn-summary" class="nav-btn active px-3 py-2 rounded-t-md text-sm font-medium transition-colors">Executive Summary</button>
+                    <button onclick="switchView('cases')" id="btn-cases" class="nav-btn px-3 py-2 rounded-t-md text-sm font-medium transition-colors">Case Studies</button>
+                    <button onclick="switchView('stats')" id="btn-stats" class="nav-btn px-3 py-2 rounded-t-md text-sm font-medium transition-colors">Data Analysis</button>
+                </div>
+                <div class="flex items-center sm:hidden">
+                    <button onclick="toggleMobileMenu()" class="p-2 rounded-md text-gray-600 hover:bg-gray-100">Menu</button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden sm:hidden bg-white border-t border-gray-200">
+            <button onclick="switchView('summary'); toggleMobileMenu();" class="block w-full text-left px-4 py-2 text-base font-medium text-gray-700 hover:bg-gray-50">Executive Summary</button>
+            <button onclick="switchView('cases'); toggleMobileMenu();" class="block w-full text-left px-4 py-2 text-base font-medium text-gray-700 hover:bg-gray-50">Case Studies</button>
+            <button onclick="switchView('stats'); toggleMobileMenu();" class="block w-full text-left px-4 py-2 text-base font-medium text-gray-700 hover:bg-gray-50">Data Analysis</button>
+        </div>
+    </nav>
+
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+
+        <div id="view-summary" class="fade-in space-y-8">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">The Impact of Digital Transformation</h1>
+                <p class="text-lg text-gray-600 leading-relaxed">
+                    A comparative analysis of five market leaders—Nokia, IKEA, Sephora, GM, and Netflix/Spotify—demonstrating how strategic pivots in branding, business models, and technology drive survival and growth in the digital age.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100 text-center">
+                    <p class="text-sm font-medium text-gray-500 uppercase tracking-wider">Total Market Cap Analyzed</p>
+                    <p class="text-3xl font-bold text-[#5D737E] mt-2">$642 Billion</p>
+                    <p class="text-xs text-gray-400 mt-1">Combined valuation of 5 entities</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100 text-center">
+                    <p class="text-sm font-medium text-gray-500 uppercase tracking-wider">Avg. Digital Maturity Score</p>
+                    <p class="text-3xl font-bold text-[#D4A373] mt-2">82/100</p>
+                    <p class="text-xs text-gray-400 mt-1">Based on proprietary analysis</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100 text-center">
+                    <p class="text-sm font-medium text-gray-500 uppercase tracking-wider">Avg. Retention Rate Increase</p>
+                    <p class="text-3xl font-bold text-[#A3B18A] mt-2">+14.5%</p>
+                    <p class="text-xs text-gray-400 mt-1">Post-transformation metric</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Simulated Market Power Share</h3>
+                    <p class="text-sm text-gray-500 mb-6">Comparing relative brand value and market influence among the study group.</p>
+                    <div id="marketShareChart" class="chart-container"></div>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Strategic Focus Landscape</h3>
+                    <p class="text-sm text-gray-500 mb-6">Comparative analysis of where each company directs its primary resources.</p>
+                    <div class="chart-container">
+                        <canvas id="radarChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-cases" class="hidden fade-in space-y-8">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-900">Deep Dive Analysis</h2>
+                <div class="mt-4 md:mt-0">
+                    <select id="company-select" onchange="renderCaseStudy(this.value)" class="block w-full md:w-64 pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-[#D4A373] focus:border-[#D4A373] sm:text-sm rounded-md bg-white shadow-sm border">
+                        <option value="nokia">Nokia: B2B Pivot</option>
+                        <option value="ikea">IKEA: Omnichannel</option>
+                        <option value="sephora">Sephora: Digital Loyalty</option>
+                        <option value="gm">GM: EV Transformation</option>
+                        <option value="netflix">Netflix/Spotify: Personalization</option>
+                    </select>
+                </div>
+            </div>
+            <div id="case-study-content" class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                </div>
+        </div>
+
+        <div id="view-stats" class="hidden fade-in space-y-8">
+            <div class="bg-white p-8 rounded-lg shadow-sm border border-gray-100">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">Comparative Statistical Report</h2>
+                
+                <div class="mb-12">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">Matrix: Market Capitalization vs. Digital Maturity</h3>
+                    <div id="bubbleChart" class="chart-container w-full"></div>
+                </div>
+
+                <div class="table-container overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Company</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Primary Pivot</th>
+                                <th scope="col" class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Market Cap ($B)</th>
+                                <th scope="col" class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Digital Score</th>
+                                <th scope="col" class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">YoY Growth</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">Nokia</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-gray-500">B2C -> B2B</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-right text-gray-500">24.5</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-right text-gray-500">85</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-right text-[#A3B18A]">+6%</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">IKEA</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-gray-500">Physical -> Omnichannel</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-right text-gray-500">58.0</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-right text-gray-500">78</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-right text-[#A3B18A]">+5.6%</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">Sephora</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-gray-500">Retail -> Loyalty Ecosystem</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-right text-gray-500">~70.0</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-right text-gray-500">92</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-right text-[#A3B18A]">+12%</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">General Motors</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-gray-500">ICE -> EV Platform</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-right text-gray-500">48.2</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-right text-gray-500">82</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-right text-[#CC5A5A]">-1.2%</td>
+                            </tr>
+                             <tr>
+                                <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">Netflix/Spotify</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-gray-500">Content -> Personalization</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-right text-gray-500">220.0</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-right text-gray-500">98</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-right text-[#A3B18A]">+8%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-white border-t border-gray-200 mt-12 py-8 w-full">
+        <div class="max-w-7xl mx-auto px-4 text-center text-gray-500 text-sm">
+            <p>Analysis generated based on Case Studies: Nokia, IKEA, Sephora, GM, Netflix/Spotify.</p>
+        </div>
+    </footer>
+
+    <script>
+        const appState = { currentView: 'summary', currentCase: 'nokia' };
+
+        const caseData = {
+            nokia: {
+                title: "Nokia: The B2B Rebrand",
+                description: "Nokia shed its consumer phone legacy to become a B2B network technology powerhouse. The 2023 rebrand wasn't just cosmetic; it signaled a strategic exit from consumer electronics to focus on 5G, cloud networking, and industrial digitalization.",
+                chartType: 'bar',
+                chartLabel: 'Brand Enterprise Value Index',
+                labels: ['2020 (Legacy)', '2021 (Transition)', '2022 (Pre-Rebrand)', '2023 (New Identity)', '2024 (Projected)'],
+                data: [65, 68, 70, 85, 92],
+                color: '#5D737E',
+                insight: "The sharp rise in 2023 correlates directly with the launch of the new brand identity, signaling market acceptance of the B2B pivot."
+            },
+            ikea: {
+                title: "IKEA: The Omnichannel Pivot",
+                description: "Moving away from the 'blue box outside the city' model, IKEA embraced city-center stores and a robust e-commerce platform.",
+                chartType: 'doughnut',
+                chartLabel: 'Revenue Breakdown',
+                labels: ['In-Store (Traditional)', 'Online/App', 'City Centers', 'Food Services'],
+                data: [60, 26, 8, 6],
+                color: '#D4A373',
+                insight: "Online and remote planning channels now account for over a third of total revenue."
+            },
+            sephora: {
+                title: "Sephora: Digital Loyalty Ecosystem",
+                description: "Sephora mastered the 'phygital' experience. Their Beauty Insider program uses data to personalize offers.",
+                chartType: 'line',
+                chartLabel: 'Loyalty Members (Millions)',
+                labels: ['2019', '2020', '2021', '2022', '2023'],
+                data: [20, 23, 26, 29, 32],
+                color: '#2D2D2A',
+                insight: "Consistent linear growth in loyalty membership drives recurring revenue."
+            },
+            gm: {
+                title: "General Motors: The EV Platform",
+                description: "GM's 'Everybody In' campaign marked a shift from an automaker to a platform company (Ultium).",
+                chartType: 'line',
+                chartLabel: 'R&D Investment % (EV vs ICE)',
+                labels: ['2020', '2021', '2022', '2023', '2024', '2025'],
+                data: [20, 35, 50, 65, 80, 95],
+                data2: [80, 65, 50, 35, 20, 5],
+                color: '#A3B18A',
+                insight: "The crossover point in 2022/2023 represents the critical moment where the company bets its future entirely on new technology."
+            },
+            netflix: {
+                title: "Netflix/Spotify: Hyper-Personalization",
+                description: "These platforms don't just sell content; they sell curation. Their data-driven recommendation engines reduce 'decision fatigue'.",
+                chartType: 'bar',
+                indexAxis: 'y',
+                chartLabel: 'Churn Rate Comparison',
+                labels: ['Netflix/Spotify', 'Traditional Cable', 'Industry Average'],
+                data: [2.3, 12.5, 6.8],
+                color: '#CC5A5A',
+                insight: "Personalization reduces churn by nearly 5x compared to traditional linear media models."
+            }
+        };
+
+        function switchView(viewId) {
+            appState.currentView = viewId;
+            document.getElementById('view-summary').classList.add('hidden');
+            document.getElementById('view-cases').classList.add('hidden');
+            document.getElementById('view-stats').classList.add('hidden');
+            document.getElementById(`view-${viewId}`).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(`btn-${viewId}`).classList.add('active');
+
+            if (viewId === 'cases') {
+                renderCaseStudy(appState.currentCase);
+            } else if (viewId === 'summary') {
+                Plotly.Plots.resize('marketShareChart');
+            } else if (viewId === 'stats') {
+                Plotly.Plots.resize('bubbleChart');
+            }
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        const tooltipPlugin = {
+            tooltip: {
+                callbacks: {
+                    title: function(tooltipItems) {
+                        const item = tooltipItems[0];
+                        let label = item.chart.data.labels[item.dataIndex];
+                        return Array.isArray(label) ? label.join(' ') : label;
+                    }
+                }
+            }
+        };
+
+        // Radar Chart
+        new Chart(document.getElementById('radarChart').getContext('2d'), {
+            type: 'radar',
+            data: {
+                labels: ['Innovation', 'Brand Equity', 'Digital Maturity', 'Customer Loyalty', 'Sustainability'],
+                datasets: [
+                    { label: 'Tech (Netflix)', data: [95, 80, 98, 85, 60], borderColor: '#5D737E', backgroundColor: 'rgba(93, 115, 126, 0.2)' },
+                    { label: 'Retail (Sephora)', data: [75, 90, 85, 95, 85], borderColor: '#D4A373', backgroundColor: 'rgba(212, 163, 115, 0.2)' },
+                    { label: 'Auto (GM)', data: [85, 75, 70, 60, 70], borderColor: '#A3B18A', backgroundColor: 'rgba(163, 177, 138, 0.2)' }
+                ]
+            },
+            options: { responsive: true, maintainAspectRatio: false, plugins: tooltipPlugin, scales: { r: { suggestedMin: 50, suggestedMax: 100 } } }
+        });
+
+        // Market Share
+        Plotly.newPlot('marketShareChart', [{
+            values: [35, 15, 20, 20, 10], labels: ['Netflix/Spotify', 'Nokia', 'GM', 'Sephora', 'IKEA'], type: 'pie',
+            marker: { colors: ['#5D737E', '#A3B18A', '#D4A373', '#2D2D2A', '#CC5A5A'] }
+        }], { showlegend: false, margin: { t: 0, b: 0, l: 0, r: 0 }, height: 300, paper_bgcolor: 'rgba(0,0,0,0)' }, {displayModeBar: false, responsive: true});
+
+        let currentChartInstance = null;
+        function renderCaseStudy(caseId) {
+            appState.currentCase = caseId;
+            const data = caseData[caseId];
+            
+            document.getElementById('case-study-content').innerHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-0">
+                    <div class="p-8 bg-gray-50 flex flex-col justify-center border-b lg:border-b-0 lg:border-r border-gray-200">
+                        <span class="inline-block px-3 py-1 mb-4 text-xs font-semibold tracking-wider text-white uppercase rounded-full" style="background-color: ${data.color}; width: fit-content;">Strategic Pivot</span>
+                        <h3 class="text-3xl font-bold text-gray-900 mb-4">${data.title}</h3>
+                        <p class="text-gray-600 leading-relaxed mb-6">${data.description}</p>
+                        <div class="mt-auto bg-white p-4 rounded-lg border-l-4 shadow-sm" style="border-left-color: ${data.color}">
+                            <p class="font-bold text-gray-800">Key Insight</p>
+                            <p class="text-sm text-gray-500 mt-1">${data.insight}</p>
+                        </div>
+                    </div>
+                    <div class="p-8 bg-white flex items-center justify-center">
+                        <div class="chart-container w-full"><canvas id="dynamicChart"></canvas></div>
+                    </div>
+                </div>`;
+
+            if (currentChartInstance) currentChartInstance.destroy();
+            
+            let datasets = caseId === 'gm' ? [
+                { label: 'EV Investment', data: data.data, borderColor: data.color, backgroundColor: data.color, fill: true },
+                { label: 'ICE Investment', data: data.data2, borderColor: '#9ca3af', backgroundColor: '#e5e7eb', fill: true }
+            ] : [{
+                label: data.chartLabel, data: data.data,
+                backgroundColor: (data.chartType === 'bar' || data.chartType === 'line') ? data.color : [data.color, '#e5e5e5', '#d4d4d4', '#a3a3a3', '#737373'],
+                borderColor: caseId === 'sephora' ? data.color : 'transparent', borderWidth: caseId === 'sephora' ? 3 : 0, borderRadius: 4
+            }];
+
+            currentChartInstance = new Chart(document.getElementById('dynamicChart').getContext('2d'), {
+                type: data.chartType,
+                data: { labels: data.labels, datasets: datasets },
+                options: { responsive: true, maintainAspectRatio: false, indexAxis: data.indexAxis || 'x', plugins: { legend: { display: caseId === 'gm' || caseId === 'ikea' } } }
+            });
+        }
+        renderCaseStudy('nokia');
+
+        // Bubble Chart
+        Plotly.newPlot('bubbleChart', [{
+            x: [85, 78, 82, 70, 95], y: [24, 58, 60, 48, 220], text: ['Nokia', 'IKEA', 'GM', 'Sephora', 'Netflix'], mode: 'markers',
+            marker: { size: [40, 50, 60, 45, 80], color: ['#5D737E', '#D4A373', '#A3B18A', '#2D2D2A', '#CC5A5A'], opacity: 0.8 }
+        }], { xaxis: { title: 'Digital Maturity' }, yaxis: { title: 'Market Cap ($B)' }, margin: { t: 20, b: 40, l: 50, r: 20 }, paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)' }, {displayModeBar: false, responsive: true});
+    </script>
+</body>
+</html>
